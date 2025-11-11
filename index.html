@@ -44,15 +44,12 @@
       <button class="btn btn-light" id="cartBtn">
         <span class="bi bi-cart"></span> Cart <span id="cartCount" class="badge bg-danger">0</span>
       </button>
-        <button class="btn btn-outline-info ms-2" id="testBackendBtn">Test Backend</button>
     </div>
   </nav>
-      <!-- The script for backend connectivity test is moved to the <script> section below -->
 
   <div class="container py-4">
     <h2 class="mb-4">Menu</h2>
     <div class="row" id="menuRow">
-      <!-- Food cards will be injected here -->
     </div>
   </div>
 
@@ -205,7 +202,7 @@
       if (!name || !email) return alert('Name and email required!');
       let customerId;
       try {
-        const res = await fetch('${API_BASE}/api/customer', {
+        const res = await fetch(`${API_BASE}/api/customer`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email })
@@ -215,7 +212,7 @@
       } catch {
         return alert('Failed to create customer.');
       }
-      const orderRes = await fetch('/api/order', {
+      const orderRes = await fetch(`${API_BASE}/api/order`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -270,7 +267,7 @@
       const category = document.getElementById('foodCategory').value;
       const description = document.getElementById('foodDescription').value;
       const image = document.getElementById('foodImage').value;
-      const res = await fetch('/api/fooditem', {
+      const res = await fetch(`${API_BASE}/api/fooditem`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, price, category, description, image })
